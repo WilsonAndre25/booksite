@@ -1,7 +1,9 @@
 import { Form, Button } from "react-bootstrap";
 import { InputGroup } from "react-bootstrap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-  import { faEye } from "@fortawesome/free-solid-svg-icons";
+import { faEye } from "@fortawesome/free-solid-svg-icons";
+
+
 const AuthForm = ({
   title,
   fields,
@@ -88,4 +90,5 @@ const AuthForm = ({
     </Form>
   );
 };
+
 export default AuthForm;

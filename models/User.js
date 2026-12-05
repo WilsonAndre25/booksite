@@ -9,13 +9,13 @@ const userSchema = mongoose.Schema({
   },
   email:{
     type:String,
-    require:true,
+    required:true,
     unique: true,
     match: [/^\S+@\S+\.\S+$/, "Email inválido"]
   },
-  passwordd:{
+  password:{
     type:String,
-    require:true
+    required:true
   },
   address:{
     type:String,

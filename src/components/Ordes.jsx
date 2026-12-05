@@ -1,8 +1,8 @@
 
-
-
+import { Button, Modal } from "react-bootstrap";
+import { useState } from "react";
 import { useCart } from "./CartContext";
-import { Button } from "react-bootstrap";
+
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthCriterion";
 
@@ -19,24 +19,9 @@ function Ordes() {
    
     console.log( user);  //teste
 
-    const navigate = useNavigate();
-
-   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const handleCheckout = async () => {
+      const navigate = useNavigate();
+      const [showSuccessModal, setShowSuccessModal] = useState(false);
+      const handleCheckout = async () => {
 
     if (!user) {
 
@@ -98,7 +83,7 @@ const handleCheckout = async () => {
 
         console.log("Order created:", data);
 
-        alert("Order placed successfully!");
+      setShowSuccessModal(true);
 
     }
 
@@ -249,7 +234,7 @@ const handleCheckout = async () => {
                             <h6>Continue shopping →</h6>
                         </button>
 
-                        <Button
+                        <Button className="checkout"
                             variant="success"
                             onClick={handleCheckout}
                         >
@@ -261,7 +246,50 @@ const handleCheckout = async () => {
                 </>
 
             )}
+<Modal
+    show={showSuccessModal}
+    onHide={() => setShowSuccessModal(false)}
+    centered
+>
+    <Modal.Header closeButton>
+        <Modal.Title>
+            Purchase Successful
+        </Modal.Title>
+    </Modal.Header>
 
+    <Modal.Body className="text-center">
+
+        <div
+            style={{
+                fontSize: "60px",
+                marginBottom: "15px"
+            }}
+        >
+            ✅
+        </div>
+
+        <h4>Thank you for your purchase!</h4>
+
+        <p>
+            Your order has been placed successfully.
+        </p>
+
+    </Modal.Body>
+
+    <Modal.Footer>
+
+        <Button
+            variant="primary"
+            onClick={() => {
+                setShowSuccessModal(false);
+                navigate("/home");
+            }}
+        >
+            Continue Shopping
+        </Button>
+
+    </Modal.Footer>
+</Modal>
         </div>
     );
 }

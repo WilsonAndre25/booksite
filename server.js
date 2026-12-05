@@ -7,13 +7,8 @@ import orderRoutes from "./routes/OrderRoutes.js";
 import User from "./models/User.js";
 import jwt from "jsonwebtoken";
 import usersRouter from "./routes/users.js";
-
-
-
-
-
-
 import express from "express";
+
 
 
 const app = express();
@@ -119,6 +114,8 @@ function checkToken(req, res, next) {
 
 
 
+
+
 /////////// Login with jwt//////////////////
 
 app.post('/user/login', async (req, res) => {
@@ -133,6 +130,13 @@ app.post('/user/login', async (req, res) => {
     if (!userEmail) {
         return res.status(400).json({ msg: "Email dont match" })
     }
+
+  console.log("BODY:", req.body);
+console.log("USER:", userEmail);
+console.log("PASSWORD:", password);
+console.log("HASH:", userEmail.password);
+console.log("HASH ANTIGO:", userEmail.passwordd);
+
     const isMatch = await bcrypt.compare(password, userEmail.password)
 
     if (!isMatch) {
@@ -151,6 +155,7 @@ res.json({
     name: userEmail.name,
     email: userEmail.email
 
+    
   }
 });
 })
@@ -159,6 +164,12 @@ res.json({
 app.listen(3002, (req, res) => {
     console.log("Server User ON")
 })
+
+
+
+
+
+
 
 
 

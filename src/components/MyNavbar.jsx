@@ -59,14 +59,9 @@ function MyNavbar() {
   }, [inputValue])
 
 
-
-
   useEffect(() => {
-
     const handleScroll = () => {
-
       console.log(window.scrollY);
-
       if (window.scrollY > 100) {
         console.log("sconder");
         setHideLogout(true);
@@ -85,61 +80,97 @@ function MyNavbar() {
 
   }, []);
 
+
+
+
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50)
+    }
+
+    window.addEventListener("scroll", handleScroll)
+
+    return () => window.removeEventListener("scroll", handleScroll)
+
+  }, [])
+
+
+
+
+
+
   return (
     <>
-      <Navbar expand="lg" className="custom-navbar" fixed="top">
-        <Container fluid>
+      <Navbar
+        expand="lg"
+        fixed="top"
+        className={`custom-navbar ${scrolled ? "navbar-scroll" : ""}`}
+      >
+       <Container fluid className="navbar-container">
 
-          <img src={FirstLogo} style={{ width: 125, height: 90, marginLeft: 75 }} alt="logo1" />
+          <Navbar.Brand as={Link} to="/">
+            <img
+              src={FirstLogo}
+              alt="Library"
+              className="navbar-logo"
+            />
+          </Navbar.Brand>
           <Navbar.Toggle aria-controls="navbarScroll" />
-          <Navbar.Collapse id="navbarScroll">
-            
-            <Nav
-              className="mx-auto align-items-center"
-              style={{ gap: "5.5rem" }}
-              navbarScroll
-            >
 
-              <Nav.Link href="/">My Books</Nav.Link>
 
-              <NavDropdown title="Browse" id="navbarScrollingDropdown">
 
+          
+      <Navbar.Collapse id="navbarScroll">
+
+    {/* Menu da esquerda */}
+   <Nav className="navbar-left">
+
+        <Nav.Link as={Link} to="/">
+            Home
+        </Nav.Link>
+
+        <NavDropdown title="Browse" id="navbarScrollingDropdown">
+       
                 <NavDropdown.Item href="#subjects">Subjects</NavDropdown.Item>
                 <NavDropdown.Item href="#random">Random Book</NavDropdown.Item>
                 <NavDropdown.Item href="#advanced">Advanced Search</NavDropdown.Item>
 
-              </NavDropdown>
+        </NavDropdown>
 
-              <Form className="d-flex position-relative">
+    </Nav>
 
-                <NavDropdown
-                  title="All"
-                  id="navbarScrollingDropdown"
-                  className="drop-all"
-                >
-                  <NavDropdown.Item>Title</NavDropdown.Item>
-                  <NavDropdown.Item>Author</NavDropdown.Item>
+    {/* Pesquisa ao centro */}
+    <Form className="search-form">
 
-                </NavDropdown>
-                <InputGroup className="search-group">
+        <InputGroup className="search-group">
+             <NavDropdown
+    title="All"
+    className="drop-all"
+    id="navbarScrollingDropdown"
+  >
+    <NavDropdown.Item>Title</NavDropdown.Item>
+    <NavDropdown.Item>Author</NavDropdown.Item>
+  </NavDropdown>
 
-                  <Form.Control
-                    className="search-input"
-                    value={inputValue}
-                    onChange={handleChange}
-                    onKeyDown={handleKeyPress}
-                    type="search"
-                    placeholder="Search books..."
-                    aria-label="Search"
-                  />
+  <Form.Control
+    className="search-input"
+    value={inputValue}
+    onChange={handleChange}
+    onKeyDown={handleKeyPress}
+    type="search"
+    placeholder="Search books..."
+  />
 
-                  <Button variant="outline-secondary" onClick={searchBooks}>
-                    <FontAwesomeIcon icon={faMagnifyingGlass} />
-                  </Button>
+  <Button className="search-btn" onClick={searchBooks}>
+    <FontAwesomeIcon icon={faMagnifyingGlass}/>
+  </Button>
+              
+        </InputGroup>
 
-                </InputGroup>
-
-                {suggestions.length > 0 && (
+             {suggestions.length > 0 && (
 
                   <ListGroup
                     className="position-absolute w-100"
@@ -165,11 +196,15 @@ function MyNavbar() {
                   </ListGroup>
                 )}
 
-              </Form>
+    </Form>
 
-              {user ? (
-                <>
-                  {<span className="user-area" > Welcome (a) <FontAwesomeIcon icon={faUser} onClick={() => navigate("/Profile")} className="icon-user" />
+    {/* Zona direita */}
+    <Nav className="navbar-right">
+
+        {user ? (
+
+                      <>
+                  {<span className="user-area" > Hi, (a) <FontAwesomeIcon icon={faUser} onClick={() => navigate("/Profile")} className="icon-user" />
                     <span className="user-name">
                       {user.name}
                     </span>  <FontAwesomeIcon icon={faCartArrowDown} className="icon-cart" onClick={() => navigate("/Ordes")} />  </span>}
@@ -186,25 +221,37 @@ function MyNavbar() {
                     Logout
                   </Button>
                 </>
-              ) : (
 
-                <>
-                  <div className="iconLogin">
-                    <Link to="/Login1">
-                      <FontAwesomeIcon icon={faRightToBracket} />
-                    </Link>
-                  </div>
 
+        ) :(
+               
+          <>
+
+                  <Button
+                    variant="link"
+                    as={Link}
+                    to="/Login1"
+                    className="login-btn"
+                  >
+                    Login
+                  </Button    >
                   {/*  <Button as={Link} to="/" variant="outline-primary"> Login </Button> */}
 
-                  <Button className="signupBtn" as={Link} to="/Signup" variant="primary">
+                  <Button variant="primary"
+                    className="rounded-pill"
+                    as={Link}
+                    to="/Signup">
                     Sign Up
                   </Button>
                 </>
-              )}
-            </Nav>
+      
 
-          </Navbar.Collapse>
+        )}
+
+    </Nav>
+
+</Navbar.Collapse>
+         
 
         </Container>
 

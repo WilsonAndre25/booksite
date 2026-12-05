@@ -1,18 +1,30 @@
 
 import { Container, Nav, Navbar, NavDropdown, Card, Row, Col, Carousel } from "react-bootstrap"
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 
 
 
 
-function   BooksCarousel2()  {
+function BooksCarousel2() {
 
   const [books, setBooks] = useState([]);
 
   useEffect(() => {
     fetch("https://openlibrary.org/search.json?q=javascript&limit=18")
       .then(res => res.json())
-      .then(data => setBooks(data.docs || [])) 
+
+
+
+      .then(data => {
+        const booksWithPrice = (data.docs || []).map(book => ({
+          ...book,
+          price: (Math.random() * 30 + 5).toFixed(2)
+        }));
+
+        setBooks(booksWithPrice);
+      })
+
+
       .catch(err => console.error(err));
   }, []);
 
@@ -25,45 +37,65 @@ function   BooksCarousel2()  {
     return chunks;
   };
 
-  const bookSlides = chunkBooks(books, 6);
+  const bookSlides = chunkBooks(books, 5);
 
   return (
-    <Container className="py-4 px-4 custom-container">
-<div className="Browsesearch">
+    <Container  className="py-4 container ">
+      <div className="Browsesearch">
 
-  <a href="">Textbooks</a>
-</div>
-      
+        <a href="">Textbooks</a>
+      </div>
+
       <Row className="justify-content-center">
-        <Col md={10} lg={12}>
+        <Col lg={11}>
           <Carousel interval={null} indicators={false}>
             {bookSlides.map((slide, index) => (
               <Carousel.Item key={index}>
-                <Row className="g-3">
+                <Row  xs={2} sm={3} md={4} lg={5} className="g-3">
                   {slide.map((book, idx) => (
-                    <Col key={idx} xs={6} md={4} lg={2}>
+                    <Col
+
+                      key={idx}
+                   
+                    >
+
+
                       <Card className="h-100">
                         <Card.Img
                           variant="top"
                           src={
                             book.cover_i
                               ? `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`
-                              : "https://via.placeholder.com/150?text=Sem+Imagem"
+                              : "https://via.placeholder.com/150"
                           }
                           style={{
-                            height: "200px",
+                            height: "280px",
                             objectFit: "cover",
                           }}
                         />
-                        <Card.Body>
+
+                        <Card.Body className="d-flex flex-column">
                           <Card.Title style={{ fontSize: "0.85rem" }}>
                             {book.title}
                           </Card.Title>
+
                           <Card.Text style={{ fontSize: "0.75rem" }}>
                             {book.author_name?.[0] || "Autor desconhecido"}
                           </Card.Text>
+
+                          <div className="mt-auto d-flex align-items-center">
+                            <span className="fw-bold text-danger  me-5">
+                              {book.price}€
+                            </span>
+
+                            <button className="btn btn-danger btn-sm " style={{ marginLeft: "8px" }}>
+                              Adicionar
+                            </button>
+                          </div>
                         </Card.Body>
+
                       </Card>
+
                     </Col>
                   ))}
                 </Row>

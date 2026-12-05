@@ -2,7 +2,7 @@
 
 
 import { Container, Nav, Navbar, NavDropdown, Card, Row, Col, Carousel } from "react-bootstrap"
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 
 
 function BooksCarousel() {
@@ -12,11 +12,18 @@ function BooksCarousel() {
   useEffect(() => {
     fetch("https://openlibrary.org/search.json?q=javascript&limit=18")
       .then(res => res.json())
-      .then(data => setBooks(data.docs || [])) 
+      .then(data => {
+        const booksWithPrice = (data.docs || []).map(book => ({
+          ...book,
+          price: (Math.random() * 30 + 5).toFixed(2)
+        }));
+
+        setBooks(booksWithPrice);
+      })
       .catch(err => console.error(err));
   }, []);
 
-  // Função para dividir em grupos de 6
+  // Função para dividir em grupos de 5
   const chunkBooks = (array, size) => {
     const chunks = [];
     for (let i = 0; i < array.length; i += size) {
@@ -25,49 +32,63 @@ function BooksCarousel() {
     return chunks;
   };
 
-  const bookSlides = chunkBooks(books, 6);
+  const bookSlides = chunkBooks(books, 5);
 
   return (
 
-    <Container className="py-4 px-4 custom-container">
+    <Container className="py-4 First">
 
-    <div className="Welcome">
-           <h5>Welcome to Open Library</h5>
-    </div>
-<div className="Browsesearch">
-  <a href="" >Romance</a>
-</div>
-       
-      <Row className="justify-content-center">
-        <Col md={10} lg={12}>
+      <div className="Welcome1">
+        <div className="Welcome">
+         
+        </div>
+        <div className="Browsesearch">
+          <a href="" >Romance</a>
+        </div>
+      </div>
+      <Row className="justify-content-center ">
+        <Col lg={11}>
           <Carousel interval={null} indicators={false} >
             {bookSlides.map((slide, index) => (
               <Carousel.Item key={index}>
-                <Row className="g-3">
+                <Row xs={2} sm={3} md={4} lg={5} className="g-3">
                   {slide.map((book, idx) => (
-                    <Col key={idx} xs={6} md={4} lg={2}>
+                    <Col  key={idx}>
+
                       <Card className="h-100">
                         <Card.Img
                           variant="top"
                           src={
                             book.cover_i
                               ? `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`
-                              : "https://via.placeholder.com/150?text=Sem+Imagem"
+                              : "https://via.placeholder.com/150"
                           }
                           style={{
-                            height: "200px",
+                            height: "280px",
                             objectFit: "cover",
                           }}
                         />
-                        <Card.Body  style={{ padding: "1.2rem" }}>
+                        <Card.Body className="d-flex flex-column">
                           <Card.Title style={{ fontSize: "0.85rem" }}>
                             {book.title}
                           </Card.Title>
+
                           <Card.Text style={{ fontSize: "0.75rem" }}>
                             {book.author_name?.[0] || "Autor desconhecido"}
                           </Card.Text>
+
+                          <div className="mt-auto d-flex align-items-center">
+                            <span className="fw-bold text-danger  me-5">
+                              {book.price}€
+                            </span>
+
+                            <button className="btn btn-danger btn-sm " style={{ marginLeft: "8px" }}>
+                              Adicionar
+                            </button>
+                          </div>
                         </Card.Body>
                       </Card>
+
                     </Col>
                   ))}
                 </Row>
